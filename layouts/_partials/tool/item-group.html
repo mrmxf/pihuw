@@ -14,6 +14,7 @@
 {{ $link := "" }}{{/* link for clicking the header */}}
 {{ $meta := "" }}{{/* metadata for this item e.g. reading time */}}
 {{ $featured := "" }}{{/* featured image - per page - overrides src  */}}
+{{ $showDate := not (in (slice nil "" false "false" "no" "0") .showDate) }}{{/* date between label and title; off unless a caller turns it on */}}
 {{/*
 ---------------------------------------------------------------------
 --- sanitize inputs -------------------------------------------------
@@ -42,9 +43,13 @@
 {{ range $group | first $groupCount | last $count }}
   {{ $srcLink = .RelPermalink }}
   {{ $header = .Title }}
-  {{ $description = .Summary }}
-  {{with .Param "summary"}}{{ $description = . }}{{end}}
-  {{ $minutes := add ( div ( countwords .Plain ) 220 ) 1 }}
+  {{/* .Summary is already HTML: pass it as html, which tool/item prints as-is. Through
+       markdownify a second time it is mangled (links, smart quotes, nested <p>).
+       A front matter summary: is markdown, so it stays a description. */}}
+  {{ $html := .Summary }}
+  {{ $description = "" }}
+  {{with .Param "summary"}}{{ $description = . }}{{ $html = "" }}{{end}}
+  {{ $minutes := add ( div ( countwords .Plain ) 220 ) 1 }}{{/* the whole page, not the summary */}}
   {{ $meta = printf "~%v min read" $minutes }}
   {{ $link = .RelPermalink }}
   {{ $featured = partial "tk/resource-image-featured" (dict "page" .Page) }}
@@ -56,13 +61,13 @@
     {{- $d = merge $d (dict "src" $featured.src "img" $featured) -}}
     {{- $d = merge $d (dict "srcClass" $srcClass) -}}
     {{- $d = merge $d (dict "srcLink" $srcLink) -}}
-    {{- $d = merge $d (dict "headerLink" $srcLink) -}}
   {{end}}
+  {{- $d = merge $d (dict "headerLink" $link) -}}{{/* every title links, image or not */}}
+  {{- if $showDate -}}{{- $d = merge $d (dict "headerDate" .Date) -}}{{- end -}}
   {{- $d = merge $d (dict "tags" (sort (uniq (split $groupTags " ")))) -}}{{/* dedupe and sort the tags */}}
   {{- $d = merge $d (dict "header" $header) -}}
-  {{- $d = merge $d (dict "description" $description) -}}
-  {{- $min := add ( div ( countwords $description ) 220 ) 1 -}}
-  {{- $d = merge $d (dict "meta" (printf "~%v min read" $min)) -}}
+  {{- $d = merge $d (dict "description" $description "html" $html) -}}
+  {{- $d = merge $d (dict "meta" $meta) -}}
 
   {{ partial "tool/item" $d }}
 {{ end }}{{/* end of range*/}}

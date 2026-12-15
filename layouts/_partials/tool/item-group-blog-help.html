@@ -15,6 +15,8 @@ Item blog group partial help using modular help system */ -}}
     (dict "name" "count" "required" false "example" "3")
     (dict "name" "skip" "required" false "example" "1")
     (dict "name" "scrClass" "required" false "example" "ui image")
+    (dict "name" "showDate" "required" false "example" "false")
+    (dict "name" "dateFormat" "required" false "example" "2 Jan 2006")
   )
   "note" "Generates blog post item lists automatically from your site's blog content"
 -}}
@@ -24,7 +26,9 @@ Item blog group partial help using modular help system */ -}}
   "notes" (slice
     "**Automatically scans** blog posts from site pages with type 'blog'"
     "**Uses item layout** for list-style presentation instead of block layout"
-    "**Reading time calculation** based on word count (220 words/minute)"
+    "**Post date** in small grey italics between the blog label and the title, yyyy-mm-dd unless dateFormat says otherwise"
+    "**Every title links** to its post, with or without a featured image"
+    "**Reading time calculation** based on the whole post's word count (220 words/minute)"
     "**Featured image detection** looks for images with 'feature' in filename"
   )
 -}}
@@ -53,6 +57,20 @@ Item blog group partial help using modular help system */ -}}
       "default" ""
     )
     (dict
+      "name" "showDate"
+      "type" "boolean"
+      "required" false
+      "description" "Show each post's date between the blog label and the title; \"false\" hides it"
+      "default" "true"
+    )
+    (dict
+      "name" "dateFormat"
+      "type" "string"
+      "required" false
+      "description" "Go date layout for that date, e.g. \"2 Jan 2006\""
+      "default" "2006-01-02"
+    )
+    (dict
       "name" "page"
       "type" "object"
       "required" true
@@ -68,6 +86,11 @@ Item blog group partial help using modular help system */ -}}
       "description" "Blog post list using hw shortcode"
       "code" "{{&lt;hw t=\"item-group-blog\"&gt;}}"
       "note" "Use **hw shortcode** to show the most recent blog post in item format"
+    )
+    (dict
+      "description" "Blog list without dates, or with a different date format"
+      "code" "{{&lt;hw t=\"item-group-blog\" count=\"3\" showDate=\"false\"&gt;}}\n\n{{&lt;hw t=\"item-group-blog\" count=\"3\" dateFormat=\"2 Jan 2006\"&gt;}}"
+      "note" "The date is **on by default**: yyyy-mm-dd, small, grey and italic"
     )
     (dict
       "description" "Recent articles sidebar"

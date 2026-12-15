@@ -25,12 +25,13 @@ based on hugo's 0.148 link render partial
     {{- end -}}
   {{- end -}}{{/* end of with or() */}}
 {{- end -}}{{/* if anchor or relref */}}
-<a href="{{ $href |safeHTMLAttr}}"
- {{- with .Title }} title="{{ . }}" {{- end }}
- {{if $u.IsAbs}}
-		{{if  strings.HasPrefix $u.Scheme "http"}}target="_blank" rel="nofollow noopener noreferrer"{{end}}
- {{end}}
+{{- /* the <a> is written on ONE line, with nothing after it: a tag broken over lines with
+   blank or indented ones stops being HTML if the output is rendered as markdown again
+   (e.g. a .Summary through markdownify), and turns into escaped text and code blocks.
+   {{if strings.HasPrefix .Destination "mailto" }}
+   onClick = "javascript:window.open('mailto:{{ .Text }}', 'mail'); event.preventDefault()"
+   {{ end }}  */ -}}
+<a href="{{ $href | safeHTMLAttr }}"
+  {{- with .Title }} title="{{ . }}"{{ end }}
+  {{- if and $u.IsAbs (strings.HasPrefix $u.Scheme "http") }} target="_blank" rel="nofollow noopener noreferrer"{{ end -}}
 >{{ .Text }}</a>
-{{/*  {{if strings.HasPrefix .Destination "mailto" }}
-onClick = "javascript:window.open('mailto:{{ .Text }}', 'mail'); event.preventDefault()"
-{{ end }}>  */}}

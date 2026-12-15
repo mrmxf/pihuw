@@ -1,5 +1,5 @@
 /* ≡≡≡  pihuw · 70-taxonomy  ≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡≡ */
-/* Taxonomies — .pi-tax-*, .pi-flex-*, .label-blog, .meta                                                           */
+/* Taxonomies — .pi-tax-*, .pi-flex-*, .label-blog, .meta, .item-date                                                      */
 /* Bundled by tmpl/head-css. Override: drop a file of the same name in your site's assets/css/pihuw/. */
 
 /* Taxonomy colour classes — assigned by tmpl/taxonomy-display-class.html (ordinal position).                       */
@@ -61,6 +61,16 @@
   font-style: italic;
   color: var(--pi-meta);
   display: inline;
+}
+
+/* Item date — between the blog label and the title (tool/item .headerDate) */
+.item-date {
+  font-size: 80%;
+  font-style: italic;
+  font-weight: normal;
+  color: var(--pi-meta);
+  margin: 0 0.5em;
+  white-space: nowrap;
 }
 
 .meta .date     { color: var(--hi1); }
