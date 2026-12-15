@@ -1,0 +1,33 @@
+{{- partial "tk/dbg-template" . -}}{{/*
+  tool/help-link — an inline question-circle icon linking to a page group's help page
+
+  For a post (or any section) that is a page group: a branch bundle whose _index.md has
+  secondary pages beside it, one of them a help page. Sprinkle the icon wherever a
+  reader may need help; it renders inline, inside a sentence or a heading.
+
+  .page        — page   — the page the icon is on (required)
+  .anchor      — string — fragment on the help page, without the # (optional)
+  .args        — string — same as .anchor; the positional argument of hw (optional)
+  .target      — string — the help page's path, relative to the group (optional, default "help")
+  .description — string — accessible label and tooltip (optional, default "Help")
+  .position    — string — the shortcode's position, for the error message (optional)
+
+  The group is the page itself when it is a section (the group's _index.md), otherwise
+  its parent - so the same shortcode works on the main page and on every secondary page.
+  A missing target is a build ERROR, not a silent broken link.
+  The anchor is not checked here: Hugo knows only heading ids, not <a id> anchors.
+
+  Every action is trimmed on both sides: any whitespace emitted here would land in the
+  middle of the author's sentence.
+*/}}
+{{- $page := .page -}}
+{{- $anchor := .anchor | default .args | default "" -}}
+{{- $target := .target | default "help" -}}
+{{- $label := .description | default "Help" -}}
+{{- $group := $page -}}
+{{- if ne $page.Kind "section" -}}{{- $group = $page.Parent -}}{{- end -}}
+{{- with $group.GetPage $target -}}
+<a class="pi-help-link" href="{{ .RelPermalink }}{{ with $anchor }}#{{ . }}{{ end }}" title="{{ $label }}" aria-label="{{ $label }}"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></a>
+{{- else -}}
+{{- errorf "%s help-link: no page %q in %q (from %q)" ($.position | default "") $target $group.RelPermalink $page.RelPermalink -}}
+{{- end -}}

@@ -1,0 +1,17 @@
+{{- /* help-link shortcode — thin wrapper for tool/help-link (the logic lives there).
+
+  {{< help-link >}}                         icon -> this page group's help page
+  {{< help-link "command-prompts" >}}       ... at #command-prompts
+  {{< help-link anchor="x" target="faq" description="Read this first" >}}
+
+  Same as {{< hw t="help-link" args="command-prompts" >}}, but short enough to sprinkle,
+  and it stays inline. Parameters: see tool/help-link.html.
+*/ -}}
+{{- $anchor := "" -}}
+{{- if .IsNamedParams -}}{{- $anchor = .Get "anchor" -}}{{- else -}}{{- $anchor = .Get 0 -}}{{- end -}}
+{{- partial "tool/help-link" (dict
+      "page"        .Page
+      "anchor"      $anchor
+      "target"      (.Get "target")
+      "description" (.Get "description")
+      "position"    (printf "%s" .Position)) -}}

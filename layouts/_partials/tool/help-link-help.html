@@ -1,0 +1,78 @@
+{{partial "tk/dbg-template" .}}{{/*
+help-link partial help using modular help system */ -}}
+{{ partial "tk/help-tk.html" . }}
+
+{{- $cardData := dict
+  "title" "{{&lt; help-link &gt;}}"
+  "color" "grey"
+  "Inner" ""
+-}}
+
+{{- $headerData := dict
+  "shortcode" "help-link"
+  "type" "partial"
+  "params" (slice
+    (dict "name" "anchor" "required" false "example" "command-prompts")
+    (dict "name" "target" "required" false "example" "help")
+    (dict "name" "description" "required" false "example" "How to read this guide")
+  )
+  "note" "An inline question-circle icon linking to the help page of the page group it is in"
+-}}
+
+{{- $descriptionData := dict
+  "description" "Renders a Font Awesome question-circle icon, inline, linking to the help page of a page group - a branch bundle (_index.md) whose secondary pages sit beside it. Use it wherever a reader may need help: in a sentence, in a heading, in a menu bar."
+  "notes" (slice
+    "**The group** is the page itself when it is a section (the group's _index.md), otherwise its parent - one shortcode works on every page of the group"
+    "**Inline**: nothing but the link is emitted, so it can sit mid-sentence"
+    "**Accessible**: `description` is both the tooltip and the aria-label; the icon itself is aria-hidden"
+    "**A missing target page is a build error**, so a broken help link cannot be published"
+  )
+-}}
+
+{{- $paramsData := dict
+  "params" (slice
+    (dict "name" "anchor" "type" "string" "required" false "description" "Fragment on the help page, without the #. Positional: {{&lt; help-link \"x\" &gt;}}" "default" "")
+    (dict "name" "target" "type" "string" "required" false "description" "The help page's path relative to the group" "default" "help")
+    (dict "name" "description" "type" "string" "required" false "description" "Tooltip and accessible label" "default" "Help")
+  )
+-}}
+
+{{- $examplesData := dict
+  "examples" (slice
+    (dict
+      "description" "The group's help page"
+      "code" "Commands are shown without a prompt {{&lt; help-link &gt;}}"
+      "note" "Links to `help/` in the same page group"
+    )
+    (dict
+      "description" "A section of the help page"
+      "code" "### 1.2 Add the public key {{&lt; help-link \"multi-line-file-creation\" &gt;}}"
+      "note" "The positional argument is the anchor"
+    )
+    (dict
+      "description" "Another page of the group, with its own label"
+      "code" "{{&lt; help-link target=\"phase-2-options\" description=\"Other ways to do this\" &gt;}}"
+      "note" "Named parameters; also available as {{&lt; hw t=\"help-link\" args=\"x\" /&gt;}}"
+    )
+  )
+-}}
+
+{{- $notesData := dict
+  "notes" (slice
+    "**Page groups**: the group's _index.md sets `cascade: [{target: {kind: page}, build: {list: local}, ui: {childbar: {opts: parent}}}]` - see tmpl/blog-post"
+  )
+  "warnings" (slice
+    "**The anchor is not checked**: Hugo knows heading ids but not `<a id>` anchors. Check anchors with a link checker"
+  )
+-}}
+
+{{- /* Build the complete help content */ -}}
+{{- $content := "" -}}
+{{- $content = printf "%s%s" $content (partial "tk/help-header.html" $headerData) -}}
+{{- $content = printf "%s%s" $content (partial "tk/help-description.html" $descriptionData) -}}
+{{- $content = printf "%s%s" $content (partial "tk/help-params.html" $paramsData) -}}
+{{- $content = printf "%s%s" $content (partial "tk/help-examples.html" $examplesData) -}}
+{{- $content = printf "%s%s" $content (partial "tk/help-notes.html" $notesData) -}}
+
+{{- $cardData = merge $cardData (dict "Inner" $content) -}}
+{{- partial "tk/help-card.html" $cardData -}}
