@@ -83,8 +83,8 @@ Item group partial help using modular help system */ -}}
   "examples" (slice
     (dict
       "description" "item-group-blog — site-wide blog listing"
-      "code" "{{- $group := (where .page.Site.RegularPages \"Type\" \"blog\").ByDate.Reverse -}}\n{{- $groupTags := \"blog\" -}}\n{{ $dot := merge . (dict \"group\" $group \"groupTags\" $groupTags) }}\n{{partial \"tool/item-group\" $dot}}"
-      "note" "**item-group-blog** hard-codes the type filter to 'blog' and passes a fixed tag string"
+      "code" "{{- $group := (partial \"tk/get-blog-posts\" (dict \"match\" \"Type\")).ByDate.Reverse -}}\n{{- $groupTags := \"blog\" -}}\n{{ $dot := merge . (dict \"group\" $group \"groupTags\" $groupTags) }}\n{{partial \"tool/item-group\" $dot}}"
+      "note" "**item-group-blog** hard-codes the type filter to 'blog' and passes a fixed tag string. tk/get-blog-posts includes posts that are page groups (branch bundles)"
     )
     (dict
       "description" "item-group-by-type — section children listing"

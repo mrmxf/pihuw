@@ -3,7 +3,7 @@
    .showDate   — bool|string — date between the blog label and the title; "false" hides it (optional, default true)
    .dateFormat — string      — Go date layout for that date (optional, default 2006-01-02)
 */}}
-{{- $group := (where .page.Site.RegularPages "Type" "blog").ByDate.Reverse -}}
+{{- $group := (partial "tk/get-blog-posts" (dict "match" "Type")).ByDate.Reverse -}}
 {{- $groupTags := "blog" -}}
 {{- $showDate := not (in (slice false "false" "no" "0") .showDate) -}}{{/* unset == on */}}
 {{ $dot := merge . (dict "group" $group "groupTags" $groupTags "showDate" $showDate) }}

@@ -1,7 +1,8 @@
-{{- /* Get all pages from the blog section sorted by date (newest first).
+{{- /* Get all blog posts sorted by date (newest first), including posts that are
+     page groups (branch bundles) - see tk/get-blog-posts.
      Returns a slice of dicts: { page, featuredPath }
 */ -}}
-{{- $blogPages  := where site.RegularPages "Section" "blog" -}}
+{{- $blogPages  := partial "tk/get-blog-posts" (dict "match" "Section") -}}
 {{- $sortedPages := sort $blogPages "Date" "desc" -}}
 {{- $result := slice -}}
 {{- range $sortedPages -}}

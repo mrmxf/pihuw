@@ -68,6 +68,12 @@
 </html>
 
 {{ define "main" }}
+{{/* A blog section below the top level is a POST that is a page group (a branch
+     bundle, so that it can have secondary pages). It renders as a post. Only the
+     top-level blog section lists the posts. */}}
+{{- if not .Parent.IsHome -}}
+{{ partial "tmpl/blog-post.html" (dict "page" .) }}
+{{- else -}}
 <style>
   .pi-blog-list       { width: 100%; }
   .pi-blog-row        { display: flex; align-items: center; gap: 0.75em; padding: 0.3em 0; border-bottom: 1px solid var(--tableStroke, var(--mm-light)); }
@@ -94,4 +100,5 @@
 </div>
 
 {{ partial "tmpl/taxonomy-tags-logic" . }}
+{{- end -}}
 {{ end }}

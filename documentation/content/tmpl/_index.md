@@ -104,7 +104,8 @@ For a page only people with the link should find, set both. See the
 
 | Partial | Purpose |
 |---|---|
-| `get-blogs-date.html` | Returns all blog pages sorted newest-first |
+| `get-blogs-date.html` | Returns all blog posts sorted newest-first, page groups included (via `tk/get-blog-posts`) |
+| `blog-post.html` | The body of a blog post (title, featured image, content, tags) — shared by `blog/page.html` and a page-group post in `blog/section.html` |
 | `get-version-data.html` | First entry of the site's own `data/releases.yaml` (empty dict if none) — the footer's site version |
 | `outputformat.html` | Handles alternate output formats (RSS, JSON) |
 | `dbg-template-comment.html` | Emits an HTML comment with the current template name — server only |

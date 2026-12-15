@@ -3,11 +3,19 @@
   Hugo's built-in sitemap, plus one rule: a page with front matter `noindex: true`
   is left out. Listing a page in the sitemap while its robots meta says noindex
   sends search engines contradictory signals. See tmpl/head.html.
+
+  Pages with `build: {list: local}` (the secondary pages of a page group, e.g. a
+  blog post that is a branch bundle) are absent from .Pages, so they are added from
+  each section's own .RegularPages. `list: never` pages stay out, as before.
 */ -}}
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  {{ range .Pages }}
+  {{- $pages := .Pages -}}
+  {{- range where site.Pages "Kind" "in" (slice "home" "section") -}}
+    {{- $pages = $pages | union .RegularPages -}}
+  {{- end }}
+  {{ range $pages }}
     {{- if and .Permalink (not .Params.noindex) -}}
   <url>
     <loc>{{ .Permalink }}</loc>{{ if not .Lastmod.IsZero }}

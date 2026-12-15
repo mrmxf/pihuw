@@ -40,6 +40,7 @@ rather than calling `.Resources.Get`, `.Process`, or `.Fit` directly.
 | `get-width-height.html` | `dict "w" int "h" int` | Parses a Hugo process string to extract target dimensions |
 | `resource-image-featured.html` | `$img` dict or `0` | Resolves the featured image for a page using `get-asset` and `img-process` |
 | `path-image-featured.html` | string | Returns the RelPermalink of the first resource matching `FeaturedGlob` |
+| `get-blog-posts.html` | `page.Pages` | Every blog post: regular blog pages plus blog sections below the top level (posts that are page groups). `.match` is `"Section"` (default) or `"Type"` |
 
 The `$img` dict fields returned by `get-asset`:
 

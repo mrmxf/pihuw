@@ -1,0 +1,25 @@
+{{/*
+  tk/get-blog-posts.html — every blog post, including a post that is a page group
+
+  A post is usually a leaf bundle (index.md), so it is a regular page. A post that
+  needs secondary pages (help, options, appendices) must be a branch bundle
+  (_index.md): Hugo renders no .md beside an index.md. A branch bundle is a SECTION,
+  so it is absent from site.RegularPages and would vanish from every blog list.
+  This partial returns both kinds. A page group's children should set
+  `build: {list: local}` (or receive it by `cascade:` from the group): they are then
+  absent from site.RegularPages and are NOT returned here.
+
+  .match — string — the page field compared with "blog": "Section" or "Type"
+                    (optional, default "Section")
+
+  returns (page.Pages — regular blog pages, plus blog sections below the top-level
+           blog section; unsorted, the caller sorts)
+
+  DO NOT call partial "tk/dbg-template" - it prevents return from working.
+*/}}
+{{- $match := .match | default "Section" -}}
+{{- $regular := where site.RegularPages $match "blog" -}}
+{{- $groups := where (where site.Pages "Kind" "section") $match "blog" -}}
+{{- $groups = where $groups "Parent.IsHome" false -}}
+{{- $ret := $regular | union $groups -}}
+{{- return $ret -}}
